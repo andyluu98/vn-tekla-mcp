@@ -1,0 +1,47 @@
+[project]
+name = "vn-tekla-mcp"
+version = "0.1.0"
+description = "MCP server tiếng Việt cho Tekla Structures qua Open API: đếm cấu kiện, thống kê thép, bê tông, cấu kiện lắp, xuất Excel"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = ["tekla", "tekla-structures", "mcp", "bim", "xay-dung", "ket-cau-thep", "khoi-luong"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: Microsoft :: Windows",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "mcp>=2.3,<3",
+    "openpyxl>=3.1,<4",
+]
+
+[project.optional-dependencies]
+tekla = [
+    "pythonnet>=3.0.3,<4",
+]
+
+[project.scripts]
+vn-tekla-mcp = "vn_tekla_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/andyluu98/vn-tekla-mcp"
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vn_tekla_mcp"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"skills" = "vn_tekla_mcp/skills"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
